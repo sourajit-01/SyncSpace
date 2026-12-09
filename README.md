@@ -3,15 +3,21 @@
 <p align="center"><strong>Organize your work. Stay focused. Keep everything in sync.</strong></p>
 
 <p align="center">
+  <a href="https://github.com/sourajit-01/SyncSpace/releases/download/v1.0.0/SyncSpace.apk"><img alt="Download APK" src="https://img.shields.io/badge/Download-APK-34A853?style=for-the-badge&amp;logo=android&amp;logoColor=white"></a>
+  <a href="https://github.com/sourajit-01/SyncSpace/releases/tag/v1.0.0"><img alt="Version" src="https://img.shields.io/badge/Version-v1.0.0-blue?style=for-the-badge"></a>
+  <a href="https://github.com/sourajit-01/SyncSpace/actions/workflows/flutter.yml"><img alt="Flutter checks" src="https://github.com/sourajit-01/SyncSpace/actions/workflows/flutter.yml/badge.svg?branch=main"></a>
+</p>
+
+<p align="center">
   <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white">
   <img alt="Dart" src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white">
   <img alt="Firebase" src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black">
   <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white">
   <br />
-  <img alt="Riverpod" src="https://img.shields.io/badge/Riverpod-7C3AED.svg?style=for-the-badge" />
-  <img alt="Drift" src="https://img.shields.io/badge/Drift-1976D2.svg?style=for-the-badge" />
+  <img alt="Riverpod" src="https://img.shields.io/badge/State%20management-Riverpod-7C3AED?style=for-the-badge" />
+  <img alt="Drift" src="https://img.shields.io/badge/Database-Drift-1976D2?style=for-the-badge" />
   <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
-  <img alt="Status" src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge">
+  <img alt="Status" src="https://img.shields.io/badge/Status-Pre--release-orange?style=for-the-badge">
 </p>
 
 ## 👋 About
@@ -32,7 +38,7 @@
 | 📱 Device-only mode | Continue using supported local functionality when Firebase is unavailable. |
 | 🔄 Synchronization | A dedicated coordination layer for data synchronization. |
 
-> Android build, authentication, biometric access, and end-to-end synchronization are currently pending runtime verification.
+> The Android APK is a testing pre-release. Authentication, biometric access, and end-to-end synchronization require device verification.
 
 ## 🛠️ Technology stack
 
@@ -41,6 +47,12 @@
 - **Riverpod** — state management and dependency access.
 - **Drift + SQLite** — local data persistence.
 - **Android Studio + Gradle** — Android development and builds.
+
+## 📲 Download for Android
+
+[**Download SyncSpace.apk — v1.0.0**](https://github.com/sourajit-01/SyncSpace/releases/download/v1.0.0/SyncSpace.apk) · [Release notes](https://github.com/sourajit-01/SyncSpace/releases/tag/v1.0.0)
+
+This is a debug-signed testing pre-release, not a production-signed Play Store release.
 
 ## 💻 Run locally
 
