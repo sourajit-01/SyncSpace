@@ -1,86 +1,119 @@
-<p align="center">
-  <img src="docs/screenshots/SyncSpace-Logo.png" width="90" alt="SyncSpace logo">
-</p>
+<h1 align="center">🔄 SyncSpace</h1>
 
-# SyncSpace
-
-**One workspace for your tasks, notes, and deadlines.** A Flutter app for Android that keeps working offline, with optional Firebase login, biometric unlock, and a separate Spring Boot sync server.
-
-[Preview](#-preview) · [Run on Android](#️-run-on-android) · [Firebase login](#firebase-login) · [Backend](#backend-and-sync)
-
-## 📱 Preview
+<p align="center"><strong>Organize your work. Stay focused. Keep everything in sync.</strong></p>
 
 <p align="center">
-  <img src="docs/screenshots/SyncSpace-Preview.png" width="760" alt="Flutter-rendered overview, tasks, notes, settings, onboarding, sign-in, workspace search, and biometric lock">
+  <img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white">
+  <img alt="Dart" src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white">
+  <img alt="Firebase" src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black">
+  <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <br />
+  <img alt="Riverpod" src="https://img.shields.io/badge/Riverpod-7C3AED.svg?style=for-the-badge" />
+  <img alt="Drift" src="https://img.shields.io/badge/Drift-1976D2.svg?style=for-the-badge" />
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white">
+  <img alt="Status" src="https://img.shields.io/badge/Status-Development-orange?style=for-the-badge">
 </p>
 
-Screens were rendered by Flutter with example records in SQLite. The lock screen uses simulated hardware availability in the widget test; no live biometric is shown.
+## 👋 About
 
-## ✨ Features
+**SyncSpace** is a Flutter-based productivity and workspace management application designed to bring tasks, documents, and everyday work into one organized space. It combines local data management with Firebase authentication and a synchronization layer, with a device-only fallback when Firebase is unavailable.
 
-| Area | What you can do |
+## ✨ Key features
+
+| Feature | Description |
 | --- | --- |
-| Overview | See open tasks, progress, and upcoming deadlines |
-| Tasks | Create, edit, and archive tasks. Switch between List, Board, and Calendar |
-| Notes | Write in Markdown, start from a template, and check local edit history |
-| Quick actions | Create tasks and notes from the overview, or search both offline |
-| Accounts | Firebase email/password login, email verification, and password reset when configured |
-| App lock | Optional Android 11+ biometric unlock for a signed-in account |
-| Offline | Use a separate device-only workspace backed by Drift and SQLite |
+| 🔐 Authentication | Email and password authentication through Firebase. |
+| 🛡️ Biometric access | Device biometric authentication support. |
+| 🗂️ Workspaces | Organize work into separate spaces. |
+| 📋 Task management | Create, edit, and organize tasks. |
+| 📄 Documents | Manage documents within the workspace. |
+| 🔎 Workspace search | Find relevant workspace content. |
+| 📊 Dashboard | Access workspace information from a central screen. |
+| 📱 Device-only mode | Continue using supported local functionality when Firebase is unavailable. |
+| 🔄 Synchronization | A dedicated coordination layer for data synchronization. |
 
-## ▶️ Run on Android
+> Android build, authentication, biometric access, and end-to-end synchronization are currently pending runtime verification.
 
-1. Install the Flutter SDK (the project was developed with Flutter 3.50), Android Studio, and the Flutter IDE plugin.
-2. In Android Studio, select **File → Open** and choose the extracted **`SyncSpace`** folder. This folder contains `pubspec.yaml`. Do not open the nested `android` folder as the main project.
-3. In **Tools → Device Manager**, start an Android emulator, or connect an Android phone with USB debugging enabled.
-4. In Android Studio’s terminal, run:
+## 🛠️ Technology stack
 
-```powershell
+- **Flutter + Dart** — mobile application and UI.
+- **Firebase Core + Firebase Auth** — Firebase initialization and authentication.
+- **Riverpod** — state management and dependency access.
+- **Drift + SQLite** — local data persistence.
+- **Android Studio + Gradle** — Android development and builds.
+
+## 💻 Run locally
+
+### Prerequisites
+
+Flutter SDK, Android Studio, Android SDK, Git, Node.js and npm (for Firebase CLI), and an Android device or emulator.
+
+```bash
+git clone https://github.com/sourajit-01/SyncSpace.git
+cd SyncSpace
 flutter pub get
+```
+
+### 🔥 Firebase setup
+
+1. Create or select a project in the [Firebase Console](https://console.firebase.google.com/).
+2. Enable Email/Password under Authentication → Sign-in method.
+3. Install the Firebase and FlutterFire CLIs and configure Android:
+
+```bash
+npm install -g firebase-tools
+firebase login
+dart pub global activate flutterfire_cli
+flutterfire configure --platforms=android
+```
+
+Use the Android application ID `com.sourajit.syncspace`. Ensure `lib/firebase_options.dart` is generated for your project and used by `lib/main.dart`. Review any additional backend requirements and security rules before enabling cloud data access.
+
+### 🚀 Launch the app
+
+```bash
+flutter devices
 flutter run
 ```
 
-5. Pick **Use device-only workspace** after onboarding. This mode does not use Firebase or the backend and its records do not merge into a signed-in workspace.
+### 🧪 Analyze and test
 
-If Android Studio does not detect your tools, run `flutter doctor -v`. See the [official Android setup guide](https://docs.flutter.dev/platform-integration/android/setup).
-
-## Firebase login
-
-Firebase project: **SyncSpace** (`syncspace-684d2`); registered Android ID: `com.sourajit.syncspace`. Email/password provider is configured in Firebase Console.
-
-In Firebase Console, open **Project settings → Your apps → Android**. Download the `google-services.json` for `com.sourajit.syncspace`. The setup script selects the matching Android client and does not print or commit its settings:
-
-```powershell
-dart tool/configure_firebase.dart "C:\path\to\google-services.json"
-flutter run --dart-define-from-file=firebase-defines.local.json
+```bash
+flutter analyze
+flutter test
 ```
 
-If you prefer manual setup, copy `firebase-defines.example.json` as `firebase-defines.local.json` and fill it using the Android client settings. The local file is ignored by Git.
+## 📂 Project structure
 
-Only use the Android SDK client configuration here, never a service account or Gemini key. For a secure live login check, create and verify an account you control, then test sign-in, logout and password recovery. Google Sign-In is an explicit optional integration: enable the provider, register the correct certificate fingerprint, and supply the Android OAuth settings before enabling it. It has not been verified.
+| Path | Contents |
+| --- | --- |
+| `lib/main.dart` | Application entry point and Firebase initialization |
+| `lib/app/` | App shell and branding |
+| `lib/core/data/` | Local models, repository, and synchronization coordinator |
+| `lib/features/auth/` | Authentication screens and biometric gate |
+| `lib/features/documents/` | Document management |
+| `lib/features/tasks/` | Task management and editing |
+| `lib/features/workspace/` | Dashboard, workspace selection, and search |
+| `android/` | Android platform configuration |
+| `test/` | Application tests |
 
-## Optional biometric lock
-After verifying your email and signing in with Firebase, enable **Settings → Biometric lock** and confirm the Android prompt. It requires Android 11+ and an enrolled Class 3 (strong) biometric, such as a compatible fingerprint. The lock hides app screens on return from the background and before resuming a persisted session. If the biometric is unavailable, use **Sign in again with Firebase**. Device-only mode does not offer this setting. The app does not read or store fingerprint/face data; this is an app-access lock, not disk encryption. The Dart flow is widget-tested with a simulated Android response; physical hardware was not tested.
+## 📸 App previews
 
-## Backend and sync
+Screenshots will be added after the Android device testing is complete.
 
-The Java 21 Spring Boot backend uses Firebase ID tokens, PostgreSQL and Flyway. See [backend setup](backend/README.md) for its exact configuration, REST routes, and tests. Run it locally, then use `--dart-define=SYNCSPACE_API_URL=...` as part of your Flutter launch. Android Emulator normally reaches the host via `10.0.2.2`; use HTTPS for a hosted server.
+## 🔒 Security & configuration
 
-The Flutter UI reads Drift/SQLite. Writes and their pending operations persist together. With a validated account and reachable backend, foreground sync pushes versioned operations and pulls cursor-based changes. Duplicate requests are idempotent. Task and document edit conflicts are detected rather than merged silently. This app does not currently offer true CRDT editing.
+Never commit service account keys, private tokens, signing keystores, or passwords. Review Firebase security rules and restrict data access to authorized users before production use.
 
-## 📁 Repository structure
+## 🤝 Connect
 
-```text
-SyncSpace/
-├── android/         Android host app, Gradle wrapper, icons, biometric bridge
-├── assets/          SyncSpace logo source
-├── lib/             Flutter app, screens, authentication, and local data
-├── test/            Flutter widget and data tests
-├── tool/            Firebase setup helper
-├── backend/         Spring Boot API, PostgreSQL migrations, and backend tests
-├── docs/            Screenshots and architecture notes
-├── pubspec.yaml     Flutter dependencies
-└── README.md
-```
+Developed by **Sourajit Mukherjee**.
 
-The GitHub Actions workflow is included for Flutter tests and an Android debug build. It has not been run on GitHub. See [project status](PROJECT_STATUS.md) for what has been verified, and [architecture](docs/ARCHITECTURE.md) for data flow and sync behavior.
+[GitHub](https://github.com/sourajit-01) · [Developer Portfolio](https://sourajit-dev.vercel.app/)
+
+<p align="center">
+  <br />
+  <strong>⭐ If you find SyncSpace useful, consider starring the repository!</strong>
+  <br />
+  Built with Flutter &amp; Dart 💙
+</p>
