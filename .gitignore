@@ -1,0 +1,26 @@
+.DS_Store
+.idea/
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p12
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+**/.dart_tool/
+**/build/
+**/target/
+**/local.properties
+**/.gradle/
+**/*.sqlite*
+**/firebase-defines.local.json
+
+# IDE and generated Flutter files
+*.iml
+**/GeneratedPluginRegistrant.java
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+coverage/

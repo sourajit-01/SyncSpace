@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: syncspace
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/syncspace}
+    username: ${DATABASE_USER:syncspace}
+    password: ${DATABASE_PASSWORD:}
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: never
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:false}
+  swagger-ui:
+    enabled: ${OPENAPI_ENABLED:false}
+syncspace:
+  firebase-project-id: ${FIREBASE_PROJECT_ID:}
+  cors-origins: ${CORS_ORIGINS:}
